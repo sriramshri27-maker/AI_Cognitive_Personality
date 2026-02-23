@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Personality Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: Arial; background: #f4f4f4; padding: 30px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 30px; background: #fff; }
+    th, td { padding: 10px; border: 1px solid #ccc; text-align: center; }
+    th { background: #4CAF50; color: white; }
+    h1 { text-align: center; }
+    .chart-container { width: 400px; margin: auto; }
+  </style>
+</head>
+<body>
+  <h1>AI Cognitive Personality Dashboard</h1>
+
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Q1</th>
+      <th>Q2</th>
+      <th>Q3</th>
+      <th>Q4</th>
+      <th>Personality</th>
+      <th>Date</th>
+    </tr>
+    {% for row in results %}
+    <tr>
+      <td>{{ row.id }}</td>
+      <td>{{ row.q1 }}</td>
+      <td>{{ row.q2 }}</td>
+      <td>{{ row.q3 }}</td>
+      <td>{{ row.q4 }}</td>
+      <td>{{ row.personality }}</td>
+      <td>{{ row.date.strftime('%Y-%m-%d') }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <div class="chart-container">
+    <canvas id="pieChart"></canvas>
+  </div>
+
+  <script>
+    const data = {
+      labels: {{ labels | safe }},
+      datasets: [{
+        label: 'Personality Distribution',
+        data: {{ values | safe }},
+        backgroundColor: ['#4CAF50', '#2196F3', '#FFC107'],
+      }]
+    };
+
+    const config = { type: 'pie', data: data };
+    new Chart(document.getElementById('pieChart'), config);
+  </script>
+</body>
+</html>

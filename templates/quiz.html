@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Cognitive Personality Quiz</title>
+  <style>
+    body { font-family: Arial; background: #f4f4f4; padding: 30px; }
+    .question { background: #fff; padding: 20px; margin-bottom: 15px; border-radius: 10px; }
+    h1 { color: #333; }
+    button { background: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1>AI Cognitive Personality Test</h1>
+  <form action="/result" method="post">
+    <div class="question">
+      <p>1. You prefer to understand things through...</p>
+      <input type="radio" name="q1" value="logic" required> Logical reasoning<br>
+      <input type="radio" name="q1" value="emotion"> Emotional connection<br>
+      <input type="radio" name="q1" value="visual"> Diagrams or visuals
+    </div>
+
+    <div class="question">
+      <p>2. When solving problems, you...</p>
+      <input type="radio" name="q2" value="step"> Go step by step<br>
+      <input type="radio" name="q2" value="creative"> Think of creative ideas<br>
+      <input type="radio" name="q2" value="fast"> Quickly jump to solutions
+    </div>
+
+    <div class="question">
+      <p>3. You learn better by...</p>
+      <input type="radio" name="q3" value="reading"> Reading<br>
+      <input type="radio" name="q3" value="listening"> Listening<br>
+      <input type="radio" name="q3" value="doing"> Doing it practically
+    </div>
+
+    <div class="question">
+      <p>4. When facing stress, you...</p>
+      <input type="radio" name="q4" value="calm"> Stay calm and logical<br>
+      <input type="radio" name="q4" value="emotional"> Feel emotions strongly<br>
+      <input type="radio" name="q4" value="avoid"> Avoid it for a while
+    </div>
+
+    <button type="submit">See My Personality</button>
+  </form>
+</body>
+</html>
